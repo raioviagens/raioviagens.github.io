@@ -178,32 +178,38 @@ befly-widget .mat-card{border-radius:12px!important;box-shadow:0 24px 60px rgba(
 .reviews{position:relative;color:#fff;isolation:isolate;overflow:hidden;background:var(--night)}
 .reviews>img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;z-index:-2;transform:translateY(var(--py,0));opacity:.35}
 .reviews:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,31,37,.96),rgba(4,31,37,.86) 50%,rgba(4,31,37,.97))}
-.rv-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
-.rv-stats{display:flex;flex-direction:column;gap:22px}
+.rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px}
+.rv-head>div:first-child{max-width:560px}
+.rv-stats{display:flex;flex-wrap:wrap;gap:18px 32px}
 .rv-score{display:flex;align-items:center;gap:18px}
-.rv-score+.rv-score{padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
-.rv-k{display:block;font-stretch:75%;font-size:1.6rem;line-height:1.05;color:#fff}
-.rv-score .big{font-stretch:75%;font-weight:800;font-size:clamp(4.2rem,9vw,7rem);line-height:.8;color:var(--sun);white-space:nowrap}
+.rv-score{gap:12px}
+.rv-score+.rv-score{padding-left:32px;border-left:1px solid rgba(255,255,255,.14)}
+.rv-k{display:block;font-stretch:75%;font-size:1.2rem;line-height:1.05;color:#fff}
+.rv-score .big{font-stretch:75%;font-weight:800;font-size:clamp(2.8rem,5vw,4rem);line-height:.85;color:var(--sun);white-space:nowrap}
 .rv-score small{display:block;color:#b9d1d3;font-size:.95rem;margin-top:8px}
 .stars{display:inline-flex;gap:3px;color:var(--sun)}
 .stars svg{width:24px;height:24px}
-.rv-score .stars svg{width:30px;height:30px}
-.rv-rail{margin-top:clamp(36px,5vw,56px)}
+.rv-score .stars svg{width:20px;height:20px}
+.rv-score small{font-size:.84rem;margin-top:4px}
+.reviews.section{padding-block:clamp(48px,6vw,84px)}
+.rv-head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
+.rv-head .lead{font-size:1rem;margin-top:10px}
+.rv-rail{margin-top:clamp(26px,3.5vw,40px)}
 .rv-rail .rail-track{align-items:stretch}
-.rv{flex:none;width:clamp(280px,30vw,380px);background:#fff;color:var(--ink);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.rv{flex:none;width:clamp(260px,24vw,320px);background:#fff;color:var(--ink);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
 .rv .stars svg{width:18px;height:18px}
-.rv blockquote{margin:0;font-size:1rem;line-height:1.55}
+.rv blockquote{margin:0;font-size:.92rem;line-height:1.5}
 .rv mark{background:linear-gradient(transparent 55%,rgba(236,177,48,.45) 55%);color:inherit;font-weight:600;padding:0 1px}
 .rv .rv-by{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.9rem}
-.rv .av{position:relative;overflow:hidden;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:700;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--sun)}
+.rv .av{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:700;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--sun)}
 .rv .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv .rv-by strong{display:block}
 .rv .rv-by span{color:var(--muted);font-size:.84rem}
 .rv .rv-by .av{color:#fff;font-size:.95rem}
-.rv-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:36px}
+.rv-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
 .rv-cta .btn.ghost{color:#fff}
 .rv-cta p{color:#b9d1d3;font-size:.92rem}
-.rv-place{display:flex;gap:10px;align-items:flex-start;margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);color:#b9d1d3;font-size:.95rem}
+.rv-place{display:flex;gap:10px;align-items:flex-start;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:#b9d1d3;font-size:.95rem}
 .rv-place svg{color:var(--sun);flex:none;margin-top:2px}
 .rv-place a{color:#fff;font-weight:600}
 .hero-rating{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:#fff;text-decoration:none;font-size:.95rem}
@@ -313,6 +319,14 @@ legend,.lbl{font-weight:600;font-size:.95rem;margin-bottom:10px;padding:0}
 .chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
 .chip input:checked+span svg{color:var(--sun)}
 .chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.svc-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip.big{display:block}
+.chip.big span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:100%;padding:14px 14px 12px;border-radius:12px}
+.chip.big span svg{width:26px;height:26px;margin-bottom:6px}
+.chip.big b{font-size:1.08rem}
+.chip.big small{font-size:.8rem;font-weight:500;color:var(--muted)}
+.chip.big input:checked+span small{color:#b9d1d3}
+.svc-more-lbl{margin:22px 0 10px;color:var(--muted);font-weight:600}
 .seg{display:inline-flex;gap:3px;background:var(--sky);padding:4px;border-radius:9px}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
@@ -405,6 +419,12 @@ footer small{color:#93b2b4}
  .extra-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:820px){
+ .hero{min-height:auto}
+ .hero .wrap{padding-top:104px;padding-bottom:36px}
+ .board{display:none}
+ #cotacao.section{padding-top:40px}
+ #cotacao .lead{margin-top:10px}
+ .quote-grid{margin-top:22px}
  .menu-btn{display:grid}
  nav.main{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:6px var(--pad) 22px;box-shadow:0 20px 30px rgba(0,0,0,.25);display:none}
  .menu-open nav.main{display:flex}
@@ -413,7 +433,9 @@ footer small{color:#93b2b4}
  nav.main a:not(.btn):after{display:none}
  nav.main .btn{margin-top:16px;min-height:50px}
  .brand img{height:44px}
- .rv-head{grid-template-columns:1fr}
+ .rv-head{gap:18px}
+ .rv-stats{flex-direction:column;gap:12px}
+ .rv-score+.rv-score{padding-left:0;border-left:0;padding-top:12px;border-top:1px solid rgba(255,255,255,.14)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .dlg-grid{grid-template-columns:1fr}
  .dlg-img{min-height:240px}
@@ -530,12 +552,119 @@ footer small{color:#93b2b4}
  </div>
 </section>
 
+<section id="cotacao" class="quote section" aria-labelledby="quoteTitle">
+ <div class="wrap">
+  <h2 id="quoteTitle">Monte sua cotação</h2>
+  <p class="lead">Três passos rápidos. Seu cartão de embarque vai se montando ao lado, e no fim a mensagem vai pronta pro WhatsApp do Caio.</p>
+  <div class="quote-grid">
+   <div class="pass-col">
+    <div class="pass" aria-live="polite" aria-label="Resumo da cotação">
+     <div class="pass-top"><img src="logo.webp" alt="" width="84" height="112"><span>Cartão de cotação</span></div>
+     <div class="pass-route">
+      <div><span class="code blank" id="pFromC">SSA</span><span class="city" id="pFrom">Salvador</span></div>
+      <svg aria-hidden="true"><use href="#i-planef"/></svg>
+      <div><span class="code blank" id="pToC">???</span><span class="city" id="pTo">Seu destino</span></div>
+     </div>
+     <dl class="pass-fields">
+      <div><dt>Passageiro</dt><dd id="pName">Você</dd></div>
+      <div><dt id="pIdaL">Ida</dt><dd id="pIda">—</dd></div>
+      <div><dt id="pVoltaL">Volta</dt><dd id="pVolta">—</dd></div>
+      <div><dt>Pessoas</dt><dd id="pPax">1 adulto</dd></div>
+      <div><dt>Classe</dt><dd id="pClass">Econômica</dd></div>
+      <div><dt>Orçamento</dt><dd id="pBudget">—</dd></div>
+      <div class="wide"><dt>Cotar</dt><dd id="pSvc">Passagem aérea</dd></div>
+     </dl>
+     <div class="pass-tear"></div>
+     <div class="pass-bottom"><svg class="bars" id="pBars" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"></svg><small>Cotação grátis, resposta no WhatsApp</small></div>
+    </div>
+   </div>
+
+   <form id="quote" class="wiz" novalidate>
+    <div class="steps-nav" role="list">
+     <button type="button" role="listitem" data-go="1" aria-current="step">1. Serviços</button>
+     <button type="button" role="listitem" data-go="2">2. Rota e datas</button>
+     <button type="button" role="listitem" data-go="3">3. Pessoas</button>
+    </div>
+
+    <div class="step-panel" data-step="1">
+     <h3>O que você quer cotar?</h3>
+     <div class="svc-main" role="group" aria-label="Mais pedidos">
+      <label class="chip big"><input type="checkbox" name="svc" value="Passagem aérea" checked><span><svg aria-hidden="true"><use href="#i-plane"/></svg><b>Voo</b><small>Passagem aérea</small></span></label>
+      <label class="chip big"><input type="checkbox" name="svc" value="Hospedagem"><span><svg aria-hidden="true"><use href="#i-bed"/></svg><b>Hotel</b><small>Hotéis e resorts</small></span></label>
+      <label class="chip big"><input type="checkbox" name="svc" value="Pacote completo"><span><svg aria-hidden="true"><use href="#i-sun"/></svg><b>Voo + hotel</b><small>Pacote completo</small></span></label>
+     </div>
+     <p class="lbl svc-more-lbl">Outros tipos de cotação</p>
+     <div class="chips" role="group" aria-label="Outros tipos de cotação">
+      <label class="chip"><input type="checkbox" name="svc" value="Cruzeiro"><span><svg aria-hidden="true"><use href="#i-ship"/></svg>Cruzeiro</span></label>
+      <label class="chip"><input type="checkbox" name="svc" value="Seguro viagem"><span><svg aria-hidden="true"><use href="#i-shield"/></svg>Seguro</span></label>
+      <label class="chip"><input type="checkbox" name="svc" value="Aluguel de carro"><span><svg aria-hidden="true"><use href="#i-car"/></svg>Carro</span></label>
+      <label class="chip"><input type="checkbox" name="svc" value="Transfer"><span><svg aria-hidden="true"><use href="#i-taxi"/></svg>Transfer</span></label>
+      <label class="chip"><input type="checkbox" name="svc" value="Passeios e ingressos"><span><svg aria-hidden="true"><use href="#i-ticket"/></svg>Passeios</span></label>
+     </div>
+    </div>
+
+    <div class="step-panel" data-step="2" hidden>
+     <h3>Pra onde e quando?</h3>
+     <div class="row" id="flightOpts">
+      <fieldset><legend>Tipo de viagem</legend>
+       <div class="seg"><label><input type="radio" name="tipo" value="Ida e volta" checked><span>Ida e volta</span></label><label><input type="radio" name="tipo" value="Somente ida"><span>Somente ida</span></label></div>
+      </fieldset>
+      <fieldset><legend>Classe</legend>
+       <div class="seg"><label><input type="radio" name="classe" value="Econômica" checked><span>Econômica</span></label><label><input type="radio" name="classe" value="Executiva"><span>Executiva</span></label></div>
+      </fieldset>
+     </div>
+     <div class="fields">
+      <div class="route">
+       <label class="field" id="origemBox">De onde você sai?<input id="origem" maxlength="100" placeholder="Ex.: Salvador" type="text" list="cidades" autocomplete="off"></label>
+       <button class="swap" type="button" id="swap" aria-label="Inverter origem e destino" title="Inverter origem e destino"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg></button>
+       <label class="field">Para onde vai?<input id="destino" maxlength="100" placeholder="Ex.: Lisboa" type="text" list="cidades" autocomplete="off"></label>
+      </div>
+      <div class="dates" id="datesBox">
+       <label class="field"><span id="idaL">Data de ida</span><input type="date" id="ida"></label>
+       <label class="field" id="voltaBox"><span id="voltaL">Data de volta</span><input type="date" id="volta"></label>
+      </div>
+      <label class="check full"><input id="flex" type="checkbox">Ainda não defini as datas / tenho flexibilidade</label>
+     </div>
+    </div>
+
+    <div class="step-panel" data-step="3" hidden>
+     <h3>Quem vai viajar?</h3>
+     <div class="fields">
+      <fieldset class="pax">
+       <legend class="full">Passageiros</legend>
+       <div class="counter"><div><strong>Adultos</strong><small>12 anos ou mais</small></div><div class="stepper" data-key="adultos" data-min="1"><button type="button" data-d="-1" aria-label="Remover adulto">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Adicionar adulto">+</button></div></div>
+       <div class="counter"><div><strong>Crianças</strong><small>2 a 11 anos</small></div><div class="stepper" data-key="criancas" data-min="0"><button type="button" data-d="-1" aria-label="Remover criança">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar criança">+</button></div></div>
+       <div class="counter"><div><strong>Bebês</strong><small>Até 2 anos</small></div><div class="stepper" data-key="bebes" data-min="0"><button type="button" data-d="-1" aria-label="Remover bebê">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar bebê">+</button></div></div>
+      </fieldset>
+      <label class="field">Seu nome <span class="opt">(opcional)</span><input id="nome" maxlength="60" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
+      <label class="field">Orçamento aproximado <span class="opt">(opcional)</span>
+       <select id="orcamento"><option value="">Prefiro não informar</option><option>Até R$ 1.000 por pessoa</option><option>R$ 1.000 a R$ 3.000 por pessoa</option><option>R$ 3.000 a R$ 6.000 por pessoa</option><option>R$ 6.000 a R$ 10.000 por pessoa</option><option>Acima de R$ 10.000 por pessoa</option></select>
+      </label>
+      <label class="field full">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="500" placeholder="Ex.: voo direto, hotel perto da praia, lua de mel, usar milhas…"></textarea></label>
+     </div>
+     <details class="preview"><summary>Ver a mensagem que vai ser enviada</summary><div class="bubble" id="bubble" aria-live="polite"></div></details>
+    </div>
+
+    <p class="error" id="erro" role="alert"></p>
+    <div class="wiz-foot">
+     <button type="button" class="back" id="back" hidden>Voltar</button>
+     <button type="button" class="btn dark" id="next">Continuar</button>
+     <button type="submit" class="btn" id="send" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar no WhatsApp</button>
+    </div>
+    <p class="note"><span>Nada fica salvo no site. O Caio responde na mesma conversa.</span><button type="button" class="linkbtn" id="limpar">Limpar</button></p>
+    <noscript><p>Pra pedir sua cotação, <a href="https://wa.me/5571999482079">fale com o Caio no WhatsApp</a>.</p></noscript>
+   </form>
+  </div>
+  <datalist id="cidades"></datalist>
+ </div>
+</section>
+
 <section class="reviews section on-dark" id="avaliacoes" aria-labelledby="rvTitle">
  <img loading="lazy" src="https://images.unsplash.com/photo-1766946441214-f46356c09fd1?auto=format&fit=crop&w=1800&q=60" alt="" id="aboutImg">
  <div class="wrap">
   <div class="rv-head">
-   <div class="rv-stats"><div class="rv-score"><span class="big">5,0</span><div><span class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><small>68 avaliações no Google, todas 5 estrelas</small></div></div><div class="rv-score"><span class="big">+3 mil</span><div><strong class="rv-k">viagens vendidas</strong><small>pra clientes de lazer e empresas</small></div></div></div>
    <div><h2 id="rvTitle">Nota máxima de quem já viajou com a gente</h2><p class="lead">Não é a gente que diz. São os clientes, falando do atendimento do primeiro contato até a volta pra casa.</p></div>
+   <div class="rv-stats"><div class="rv-score"><span class="big">5,0</span><div><span class="stars" role="img" aria-label="5 de 5 estrelas"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><small>68 avaliações no Google, todas 5 estrelas</small></div></div><div class="rv-score"><span class="big">+3 mil</span><div><strong class="rv-k">viagens vendidas</strong><small>pra clientes de lazer e empresas</small></div></div></div>
   </div>
   </div>
  <div class="rail rv-rail" id="rvRail" aria-label="Avaliações de clientes"><div class="rail-track" id="rvTrack"><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>A Raio Viagens me ajudou muito na minha viagem para a Europa. Além de resolver várias compras de passagem no melhor preço e com rapidez, também <mark>me salvou quando perdi um voo Internacional</mark>, resolvendo tudo por telefone no Brasil. Indico!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">V<img src="https://lh3.googleusercontent.com/a-/ALV-UjUG_n6waN3aJlopSO3e2hJhthjtsjkaUL9iRlGN3cNyRYDfZm6u=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Vivian P.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Tive a melhor experiência de compra e pós compras com eles! […] eles fizeram questão de fazer meu checkin e me informar tudo automaticamente. Inclusive a mudança do gate […]. Indico para todos meus amigos, <mark>já fiz 7 viagens com eles</mark>. Gratidão!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">L<img src="https://lh3.googleusercontent.com/a-/ALV-UjVav-CrhtWGtxkmeubNezWoEO7CUCeOymLBy_xauGJfXMrAlPPy=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Luan M.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Tive uma experiência excelente na viagem a Foz do Iguaçu […]. Fui com minha família […] e todos ficamos muito satisfeitos com a organização e o cuidado da equipe. […] <mark>Destaco especialmente o suporte do Caio</mark>, que esteve sempre disponível para esclarecer dúvidas e oferecer orientações durante toda a viagem.</blockquote><div class="rv-by"><span class="av" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a-/ALV-UjXVl8yee9GQNkAoSEJ4qaveWIVQGJOoTmXhnieN-q70fDsKwwT4=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Jairo B.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Empresa sensacional! Tive uma ótima experiência, <mark>economizei bastante em comparação aos orçamentos de empresas tradicionais</mark> e valeu muito a pena. Recomendo demais!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjUECBJozMLmueUUtAKAW9FVmWpS0qoHjjtVCjjduRxj2zSEN4cz=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Mateus U.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Empresa de confiança, oferece o melhor custo-benefício sempre. Indico de olhos fechados. Diferentemente das empresas que também vendem passagens aéreas baratas, <mark>eles resolvem qualquer questão ou alteração que aconteça no vôo com agilidade e sem estresse!</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjUyV3CHteZurO8f1Bj0FqCbt7Mlgoww53gDRqGTO6Q4oyRYzEY3=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Candy M.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>A melhor agência para viajar, atendimento, cordialidade, e sempre solicito para você! <mark>Já contratei o serviço mais de 3 vezes e indico para todos os meus amigos!</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">T<img src="https://lh3.googleusercontent.com/a-/ALV-UjVO68StikI42DZzilF5SitxfqJXNdqkY1Zv3W1AdB_IRFgBSVeJ=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Thiago S.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Atendimento excelente do início ao fim! Fui muito bem acolhida, tudo foi explicado com clareza e a acomodação foi perfeita, <mark>exatamente como combinado</mark>. Com certeza voltarei a contratar. Super recomendo a Raio Viagens!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjWxNUBe_c_z1GCH2eq0Kq5Doj8mzeNuu7MY6UNjf4onHAsbVcY=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Carol S.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Recomendo, fiz uma viajem para F. de Noronha com um ótimos custo benefício, sem falar no atendimento sem igual, sempre me mantendo informado sobre o status da viajem e oferecendo todo suporte necessário. <mark>Virei cliente fiel.</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a-/ALV-UjX3wDbQG9bfC3yFvt843dHFuv5kzFTiTUhHizd2QR4xp2h9Aec=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Johnny B.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><mark>A praticidade, educação e rapidez do serviço me surpreenderam!</mark> A credibilidade de entregar tudo o que foi pedido em dia, para mim, é essencial ao contratar um serviço pela internet. Recomendo muito!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">P<img src="https://lh3.googleusercontent.com/a-/ALV-UjW7Q6QOCXfgkngSpHeXFsjHGRRs8LqoQlXCzVRiXxLKqmi1XJ0O=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Pedro O.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Atendimento excelente, humanizado e atencioso do início ao fim. <mark>Superou todas as minhas expectativas.</mark> Recomendo muito a Raio Viagens! Pode confiar!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjVmXxfuwqTCxOdhXE7_2lpa6X16PGecNQ9nrLyBywR6x-YwLQKD3A=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Ceuta</strong><span>Avaliação no Google</span></div></div></article></div></div>
@@ -652,110 +781,6 @@ footer small{color:#93b2b4}
    <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><strong>Tudo organizado</strong><span>Comprovantes e notas reunidos pra prestação de contas.</span></li>
   </ul>
   <a class="btn" id="corpBtn" href="https://wa.me/5571999482079" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar sobre viagens da empresa</a>
- </div>
-</section>
-
-<section id="cotacao" class="quote section" aria-labelledby="quoteTitle">
- <div class="wrap">
-  <h2 id="quoteTitle">Monte sua cotação</h2>
-  <p class="lead">Três passos rápidos. Seu cartão de embarque vai se montando ao lado, e no fim a mensagem vai pronta pro WhatsApp do Caio.</p>
-  <div class="quote-grid">
-   <div class="pass-col">
-    <div class="pass" aria-live="polite" aria-label="Resumo da cotação">
-     <div class="pass-top"><img src="logo.webp" alt="" width="84" height="112"><span>Cartão de cotação</span></div>
-     <div class="pass-route">
-      <div><span class="code blank" id="pFromC">SSA</span><span class="city" id="pFrom">Salvador</span></div>
-      <svg aria-hidden="true"><use href="#i-planef"/></svg>
-      <div><span class="code blank" id="pToC">???</span><span class="city" id="pTo">Seu destino</span></div>
-     </div>
-     <dl class="pass-fields">
-      <div><dt>Passageiro</dt><dd id="pName">Você</dd></div>
-      <div><dt id="pIdaL">Ida</dt><dd id="pIda">—</dd></div>
-      <div><dt id="pVoltaL">Volta</dt><dd id="pVolta">—</dd></div>
-      <div><dt>Pessoas</dt><dd id="pPax">1 adulto</dd></div>
-      <div><dt>Classe</dt><dd id="pClass">Econômica</dd></div>
-      <div><dt>Orçamento</dt><dd id="pBudget">—</dd></div>
-      <div class="wide"><dt>Cotar</dt><dd id="pSvc">Passagem aérea</dd></div>
-     </dl>
-     <div class="pass-tear"></div>
-     <div class="pass-bottom"><svg class="bars" id="pBars" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"></svg><small>Cotação grátis, resposta no WhatsApp</small></div>
-    </div>
-   </div>
-
-   <form id="quote" class="wiz" novalidate>
-    <div class="steps-nav" role="list">
-     <button type="button" role="listitem" data-go="1" aria-current="step">1. Serviços</button>
-     <button type="button" role="listitem" data-go="2">2. Rota e datas</button>
-     <button type="button" role="listitem" data-go="3">3. Pessoas</button>
-    </div>
-
-    <div class="step-panel" data-step="1">
-     <h3>O que você quer cotar?</h3>
-     <div class="chips" role="group" aria-label="Serviços">
-      <label class="chip"><input type="checkbox" name="svc" value="Passagem aérea" checked><span><svg aria-hidden="true"><use href="#i-plane"/></svg>Passagem</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Hospedagem"><span><svg aria-hidden="true"><use href="#i-bed"/></svg>Hotel</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Pacote completo"><span><svg aria-hidden="true"><use href="#i-sun"/></svg>Pacote</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Cruzeiro"><span><svg aria-hidden="true"><use href="#i-ship"/></svg>Cruzeiro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Aluguel de carro"><span><svg aria-hidden="true"><use href="#i-car"/></svg>Carro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Seguro viagem"><span><svg aria-hidden="true"><use href="#i-shield"/></svg>Seguro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Transfer"><span><svg aria-hidden="true"><use href="#i-taxi"/></svg>Transfer</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Passeios e ingressos"><span><svg aria-hidden="true"><use href="#i-ticket"/></svg>Passeios</span></label>
-     </div>
-    </div>
-
-    <div class="step-panel" data-step="2" hidden>
-     <h3>Pra onde e quando?</h3>
-     <div class="row" id="flightOpts">
-      <fieldset><legend>Tipo de viagem</legend>
-       <div class="seg"><label><input type="radio" name="tipo" value="Ida e volta" checked><span>Ida e volta</span></label><label><input type="radio" name="tipo" value="Somente ida"><span>Somente ida</span></label></div>
-      </fieldset>
-      <fieldset><legend>Classe</legend>
-       <div class="seg"><label><input type="radio" name="classe" value="Econômica" checked><span>Econômica</span></label><label><input type="radio" name="classe" value="Executiva"><span>Executiva</span></label></div>
-      </fieldset>
-     </div>
-     <div class="fields">
-      <div class="route">
-       <label class="field" id="origemBox">De onde você sai?<input id="origem" maxlength="100" placeholder="Ex.: Salvador" type="text" list="cidades" autocomplete="off"></label>
-       <button class="swap" type="button" id="swap" aria-label="Inverter origem e destino" title="Inverter origem e destino"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg></button>
-       <label class="field">Para onde vai?<input id="destino" maxlength="100" placeholder="Ex.: Lisboa" type="text" list="cidades" autocomplete="off"></label>
-      </div>
-      <div class="dates" id="datesBox">
-       <label class="field"><span id="idaL">Data de ida</span><input type="date" id="ida"></label>
-       <label class="field" id="voltaBox"><span id="voltaL">Data de volta</span><input type="date" id="volta"></label>
-      </div>
-      <label class="check full"><input id="flex" type="checkbox">Ainda não defini as datas / tenho flexibilidade</label>
-     </div>
-    </div>
-
-    <div class="step-panel" data-step="3" hidden>
-     <h3>Quem vai viajar?</h3>
-     <div class="fields">
-      <fieldset class="pax">
-       <legend class="full">Passageiros</legend>
-       <div class="counter"><div><strong>Adultos</strong><small>12 anos ou mais</small></div><div class="stepper" data-key="adultos" data-min="1"><button type="button" data-d="-1" aria-label="Remover adulto">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Adicionar adulto">+</button></div></div>
-       <div class="counter"><div><strong>Crianças</strong><small>2 a 11 anos</small></div><div class="stepper" data-key="criancas" data-min="0"><button type="button" data-d="-1" aria-label="Remover criança">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar criança">+</button></div></div>
-       <div class="counter"><div><strong>Bebês</strong><small>Até 2 anos</small></div><div class="stepper" data-key="bebes" data-min="0"><button type="button" data-d="-1" aria-label="Remover bebê">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar bebê">+</button></div></div>
-      </fieldset>
-      <label class="field">Seu nome <span class="opt">(opcional)</span><input id="nome" maxlength="60" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
-      <label class="field">Orçamento aproximado <span class="opt">(opcional)</span>
-       <select id="orcamento"><option value="">Prefiro não informar</option><option>Até R$ 1.000 por pessoa</option><option>R$ 1.000 a R$ 3.000 por pessoa</option><option>R$ 3.000 a R$ 6.000 por pessoa</option><option>R$ 6.000 a R$ 10.000 por pessoa</option><option>Acima de R$ 10.000 por pessoa</option></select>
-      </label>
-      <label class="field full">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="500" placeholder="Ex.: voo direto, hotel perto da praia, lua de mel, usar milhas…"></textarea></label>
-     </div>
-     <details class="preview"><summary>Ver a mensagem que vai ser enviada</summary><div class="bubble" id="bubble" aria-live="polite"></div></details>
-    </div>
-
-    <p class="error" id="erro" role="alert"></p>
-    <div class="wiz-foot">
-     <button type="button" class="back" id="back" hidden>Voltar</button>
-     <button type="button" class="btn dark" id="next">Continuar</button>
-     <button type="submit" class="btn" id="send" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar no WhatsApp</button>
-    </div>
-    <p class="note"><span>Nada fica salvo no site. O Caio responde na mesma conversa.</span><button type="button" class="linkbtn" id="limpar">Limpar</button></p>
-    <noscript><p>Pra pedir sua cotação, <a href="https://wa.me/5571999482079">fale com o Caio no WhatsApp</a>.</p></noscript>
-   </form>
-  </div>
-  <datalist id="cidades"></datalist>
  </div>
 </section>
 
