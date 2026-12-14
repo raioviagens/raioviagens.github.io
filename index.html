@@ -269,7 +269,7 @@ dialog.dlg[open]{animation:pop .35s var(--ease)}
 /* Corporate */
 .corp{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--night);color:#fff}
 .corp-img{position:relative;overflow:hidden}
-.corp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.corp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
 .corp-img:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,var(--night))}
 .corp-copy{padding:clamp(56px,7vw,100px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:660px}
 .corp-list{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:18px}
@@ -421,7 +421,7 @@ footer small{color:#93b2b4}
  <div class="wrap">
   <div>
    <h1 id="heroTitle"><span>Para onde</span><span>vamos voar?</span></h1>
-   <p class="hero-sub">Pesquise voos, hotéis e pacotes aqui mesmo, ou deixe o Caio montar a viagem inteira pra você no WhatsApp.</p>
+   <p class="hero-sub">Pesquise e compre aqui mesmo voos, hotéis e pacotes.</p>
    <!-- Reserva: aparece só se o motor não carregar -->
    <div class="finder" id="finderFallback" hidden>
     <div class="finder-tabs" role="tablist" aria-label="O que você quer cotar">
@@ -439,11 +439,11 @@ footer small{color:#93b2b4}
    </div>
   </div>
 
-  <div class="board" aria-label="Painel de partidas com sugestões de destino">
-   <div class="board-head"><strong><svg class="ico" aria-hidden="true"><use href="#i-planef"/></svg>Partidas de Salvador</strong><time id="clock">--:--</time></div>
+  <div class="board" aria-label="Painel com sugestões de destino">
+   <div class="board-head"><strong><svg class="ico" aria-hidden="true"><use href="#i-planef"/></svg>Destinos</strong><time id="clock">--:--</time></div>
    <div class="board-cols" aria-hidden="true"><span>Destino</span><span></span><span>Melhor época</span></div>
    <div id="boardRows"></div>
-   <p class="board-foot">Toque num destino pra começar a cotação.</p>
+   <p class="board-foot">Toque em um destino para começar a cotação.</p>
   </div>
 
   <!-- MOTOR DE BUSCA (Oner / Befly) -->
@@ -497,7 +497,7 @@ footer small{color:#93b2b4}
   <div class="dest-head">
    <div>
     <h2 id="destTitle">Explore destinos</h2>
-    <p class="lead">Filtre pelo estilo de viagem e pelo mês. Toque num destino pra ver a melhor época, documentos e começar a cotação.</p>
+    <p class="lead">Filtre pelo estilo de viagem e pelo mês. Toque em um destino para ver a melhor época, documentos e começar a cotação.</p>
    </div>
    <a class="btn ghost" href="https://www.instagram.com/raioviagens/" target="_blank" rel="noopener">Mais no Instagram</a>
   </div>
@@ -548,7 +548,7 @@ footer small{color:#93b2b4}
 </dialog>
 
 <section class="corp" id="empresas" aria-labelledby="corpTitle">
- <div class="corp-img"><img loading="lazy" src="https://images.unsplash.com/photo-1771970668763-04a319bb5759?auto=format&fit=crop&w=1300&q=70" alt="Homem em sala de embarque olhando a pista pela janela"></div>
+ <div class="corp-img"><img loading="lazy" src="https://images.unsplash.com/photo-1574202141112-c3a90e1a3ce2?auto=format&fit=crop&w=1300&q=70" alt="Executivo de terno caminhando com mala no aeroporto"></div>
  <div class="corp-copy on-dark">
   <span class="tag">Raio Corporativo</span>
   <h2 id="corpTitle" style="margin-top:16px">Viagem a trabalho sem dor de cabeça</h2>
@@ -558,7 +558,7 @@ footer small{color:#93b2b4}
    <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><strong>Remarcação sem drama</strong><span>Reunião mudou? A gente ajusta voo e hotel.</span></li>
    <li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><strong>Tudo organizado</strong><span>Comprovantes e notas reunidos pra prestação de contas.</span></li>
   </ul>
-  <a class="btn" id="corpBtn" href="https://wa.me/5571999482079" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar sobre viagens da empresa</a>
+  <a class="btn" id="corpBtn" href="https://wa.me/5571999482079" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Falar sobre viagens corporativas</a>
  </div>
 </section>
 
