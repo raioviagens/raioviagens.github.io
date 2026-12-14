@@ -40,7 +40,7 @@
  --pad:clamp(20px,5vw,72px);--max:1240px;--ease:cubic-bezier(.2,.7,.2,1)
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -263,7 +263,8 @@ dialog.dlg[open]{animation:pop .35s var(--ease)}
 .dlg-note{font-size:.84rem;color:var(--muted)}
 .dlg-x{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;display:grid;place-items:center;z-index:2;font-size:1.4rem;line-height:1;color:var(--ink)}
 .dlg-nav{display:flex;gap:8px;margin-top:auto}
-.dlg-nav .btn{flex:1}
+.dlg-nav .btn{flex:1;padding:0 16px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
 
 /* Corporate */
 .corp{display:grid;grid-template-columns:1fr 1fr;min-height:620px;background:var(--night);color:#fff}
@@ -276,102 +277,6 @@ dialog.dlg[open]{animation:pop .35s var(--ease)}
 .corp-list svg{grid-row:span 2;color:var(--sun);margin-top:2px}
 .corp-list strong{font-size:1.08rem}
 .corp-list span{color:#b9d1d3}
-
-/* Quote wizard + boarding pass */
-.quote{background:var(--sky)}
-.quote-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,64px);align-items:start;margin-top:36px}
-.pass-col{position:sticky;top:100px}
-.pass{background:#fff;border-radius:16px;box-shadow:0 1px 0 var(--line),0 24px 50px rgba(6,47,55,.1);overflow:hidden;position:relative}
-.pass-top{background:var(--deep);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
-.pass-top img{height:34px;width:auto}
-.pass-top span{font-stretch:75%;font-weight:700;letter-spacing:.02em}
-.pass-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:22px 22px 6px}
-.pass-route div:last-child{text-align:right}
-.code{display:block;font-stretch:75%;font-weight:800;font-size:clamp(2.6rem,5vw,3.6rem);line-height:1;letter-spacing:.01em;transition:color .3s}
-.code.blank{color:#c4d4d6}
-.city{display:block;font-size:.88rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pass-route svg{width:30px;height:30px;color:var(--teal);transform:rotate(45deg)}
-.pass-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;padding:16px 22px 20px}
-.pass-fields dt{font-size:.74rem;color:var(--muted)}
-.pass-fields dd{margin:2px 0 0;font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pass-fields .wide{grid-column:span 3}
-.pass-fields .wide dd{white-space:normal}
-.pass-tear{position:relative;border-top:2px dashed var(--line);margin:0 18px}
-.pass-tear:before,.pass-tear:after{content:'';position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--sky)}
-.pass-tear:before{left:-31px}.pass-tear:after{right:-31px}
-.pass-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px 20px}
-.bars{height:44px;flex:1;max-width:240px}
-.pass-bottom small{color:var(--muted);font-size:.82rem;max-width:22ch;text-align:right}
-form.wiz{background:#fff;border-radius:16px;box-shadow:0 1px 0 var(--line),0 24px 50px rgba(6,47,55,.08);padding:clamp(22px,3vw,36px)}
-.steps-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:26px}
-.steps-nav button{border:0;background:none;padding:0 0 10px;text-align:left;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--muted);border-bottom:3px solid var(--line);transition:color .2s,border-color .2s}
-.steps-nav button[aria-current=step]{color:var(--ink);border-color:var(--teal)}
-.steps-nav button.done{border-color:var(--teal)}
-.step-panel h3{font-size:1.7rem;margin-bottom:16px}
-fieldset{border:0;margin:0;padding:0}
-legend,.lbl{font-weight:600;font-size:.95rem;margin-bottom:10px;padding:0}
-.opt{font-weight:400;color:#6d878b}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;cursor:pointer}
-.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.95rem;font-weight:600;transition:background .2s,border-color .2s,color .2s}
-.chip span svg{width:18px;height:18px;color:var(--teal);transition:color .2s}
-.chip input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
-.chip input:checked+span svg{color:var(--sun)}
-.chip input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
-.svc-main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.chip.big{display:block}
-.chip.big span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:100%;padding:14px 14px 12px;border-radius:12px}
-.chip.big span svg{width:26px;height:26px;margin-bottom:6px}
-.chip.big b{font-size:1.08rem}
-.chip.big small{font-size:.8rem;font-weight:500;color:var(--muted)}
-.chip.big input:checked+span small{color:#b9d1d3}
-.svc-more-lbl{margin:22px 0 10px;color:var(--muted);font-weight:600}
-.seg{display:inline-flex;gap:3px;background:var(--sky);padding:4px;border-radius:9px}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.seg span{display:block;padding:8px 14px;border-radius:6px;font-weight:600;font-size:.9rem;transition:background .2s}
-.seg input:checked+span{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.seg input:focus-visible+span{outline:3px solid var(--sun)}
-.row{display:flex;flex-wrap:wrap;gap:16px 26px;margin-bottom:20px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.full{grid-column:1/-1}
-.field{display:block;font-weight:600;font-size:.95rem}
-.field input,.field select,.field textarea{display:block;width:100%;margin-top:7px;min-height:50px;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;background:#fff;color:var(--ink);font-weight:400;transition:border-color .2s}
-.field textarea{min-height:90px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);outline:0}
-.field input::placeholder,.field textarea::placeholder{color:#7f979b}
-.route{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}
-.swap{width:46px;height:50px;border:1.5px solid var(--line);background:var(--sky);border-radius:9px;cursor:pointer;display:grid;place-items:center;transition:transform .35s var(--ease)}
-.swap.spin{transform:rotate(180deg)}
-.dates{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.check{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.95rem;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--deep)}
-.pax{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.counter{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.counter strong{font-size:.95rem}
-.counter small{color:#6d878b;font-size:.8rem;display:block}
-.stepper{display:flex;align-items:center;gap:8px}
-.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:700;display:grid;place-items:center;line-height:1}
-.stepper button:hover:not(:disabled){border-color:var(--teal)}
-.stepper button:disabled{opacity:.35;cursor:not-allowed}
-.stepper output{min-width:18px;text-align:center;font-weight:700}
-.error{margin-top:16px;background:#fdeee9;color:#8d2f1b;font-weight:600;border-radius:8px;padding:10px 14px}
-.error:empty{display:none}
-.preview{margin-top:18px;border-radius:10px;background:#e8f3ee}
-.preview summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:600;font-size:.92rem;display:flex;justify-content:space-between}
-.preview summary::-webkit-details-marker{display:none}
-.preview summary:after{content:'+';color:var(--teal);font-size:1.3rem;line-height:1}
-.preview[open] summary:after{content:'−'}
-.bubble{margin:0 16px 16px;background:#fff;border-radius:2px 12px 12px;padding:12px 14px;font-size:.92rem;white-space:pre-wrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.wiz-foot{display:flex;gap:10px;margin-top:24px;align-items:center}
-.wiz-foot .btn{flex:1}
-.wiz-foot .back{flex:none;background:none;border:0;font-weight:600;color:var(--teal);cursor:pointer;padding:12px 8px}
-.note{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:.86rem;color:var(--muted)}
-.linkbtn{background:none;border:0;padding:0;color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:.86rem}
-.panel-in{animation:panelIn .35s var(--ease)}
-@keyframes panelIn{from{opacity:0;transform:translateX(16px)}}
-
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(30px,5vw,72px);align-items:start}
@@ -411,8 +316,7 @@ footer small{color:#93b2b4}
  .board{max-width:620px;order:3}
  .engine{order:2}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .quote-grid,.faq-grid,.contact .wrap{grid-template-columns:minmax(0,1fr)}
- .pass-col{position:static;order:2}
+ .faq-grid,.contact .wrap{grid-template-columns:minmax(0,1fr)}
  .corp{grid-template-columns:1fr}
  .corp-img{min-height:320px}
  .corp-img:after{background:linear-gradient(0deg,var(--night),transparent 55%)}
@@ -422,9 +326,7 @@ footer small{color:#93b2b4}
  .hero{min-height:auto}
  .hero .wrap{padding-top:104px;padding-bottom:36px}
  .board{display:none}
- #cotacao.section{padding-top:40px}
- #cotacao .lead{margin-top:10px}
- .quote-grid{margin-top:22px}
+
  .menu-btn{display:grid}
  nav.main{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;background:var(--deep);padding:6px var(--pad) 22px;box-shadow:0 20px 30px rgba(0,0,0,.25);display:none}
  .menu-open nav.main{display:flex}
@@ -465,10 +367,7 @@ footer small{color:#93b2b4}
  .counter{flex-direction:row;justify-content:space-between;align-items:center}
  .field input,.field select,.field textarea{font-size:16px}
  .extra-grid{grid-template-columns:1fr}
- .pass-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pass-fields .wide{grid-column:span 2}
  .facts div{grid-template-columns:1fr;gap:2px}
- .steps-nav button{font-size:.84rem}
  .dlg-nav{flex-direction:column}
  footer .wrap{flex-direction:column;align-items:flex-start}
 }
@@ -479,7 +378,7 @@ footer small{color:#93b2b4}
 </style>
 </head>
 <body>
-<a class="skip" href="#cotacao">Ir para a cotação</a>
+<a class="skip" href="#buscar">Ir para a busca</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.150l-.3-.18-3.07.9.9-3-.2-.31a8.2 8.2 0 1 1 6.85 3.74Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.850-.2-.48-.4-.42-.56-.43h-.47a.9.9 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07c0 1.22.89 2.4 1.01 2.57.13.16 1.75 2.67 4.24 3.75.59.25 1.05.4 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></symbol>
@@ -511,7 +410,7 @@ footer small{color:#93b2b4}
    <a href="#destinos">Destinos</a>
    <a href="#empresas">Para empresas</a>
    <a href="#avaliacoes">Avaliações</a>
-   <a class="btn" href="#cotacao">Cotar viagem</a>
+   <a class="btn" href="#buscar">Buscar viagem</a>
   </nav>
  </div>
 </header>
@@ -548,116 +447,11 @@ footer small{color:#93b2b4}
   </div>
 
   <!-- MOTOR DE BUSCA (Oner / Befly) -->
-  <div class="engine" id="engine"><div id="wrapper"><befly-widget language="pt-br" new-tab="false"></befly-widget></div><p class="engine-note">Prefere que o Caio pesquise pra você? <a href="#cotacao">Monte sua cotação</a> e receba as opções no WhatsApp.</p><a class="hero-rating" href="#avaliacoes"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>5,0 no Google</b><span>+3 mil viagens vendidas</span></a></div>
+  <div class="engine" id="engine"><span id="buscar"></span><div id="wrapper"><befly-widget language="pt-br" new-tab="false"></befly-widget></div><p class="engine-note">Prefere que o Caio pesquise pra você? <a id="noteWa" href="https://wa.me/5571999482079" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p><a class="hero-rating" href="#avaliacoes"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><b>5,0 no Google</b><span>+3 mil viagens vendidas</span></a></div>
  </div>
 </section>
 
-<section id="cotacao" class="quote section" aria-labelledby="quoteTitle">
- <div class="wrap">
-  <h2 id="quoteTitle">Monte sua cotação</h2>
-  <p class="lead">Três passos rápidos. Seu cartão de embarque vai se montando ao lado, e no fim a mensagem vai pronta pro WhatsApp do Caio.</p>
-  <div class="quote-grid">
-   <div class="pass-col">
-    <div class="pass" aria-live="polite" aria-label="Resumo da cotação">
-     <div class="pass-top"><img src="logo.webp" alt="" width="84" height="112"><span>Cartão de cotação</span></div>
-     <div class="pass-route">
-      <div><span class="code blank" id="pFromC">SSA</span><span class="city" id="pFrom">Salvador</span></div>
-      <svg aria-hidden="true"><use href="#i-planef"/></svg>
-      <div><span class="code blank" id="pToC">???</span><span class="city" id="pTo">Seu destino</span></div>
-     </div>
-     <dl class="pass-fields">
-      <div><dt>Passageiro</dt><dd id="pName">Você</dd></div>
-      <div><dt id="pIdaL">Ida</dt><dd id="pIda">—</dd></div>
-      <div><dt id="pVoltaL">Volta</dt><dd id="pVolta">—</dd></div>
-      <div><dt>Pessoas</dt><dd id="pPax">1 adulto</dd></div>
-      <div><dt>Classe</dt><dd id="pClass">Econômica</dd></div>
-      <div><dt>Orçamento</dt><dd id="pBudget">—</dd></div>
-      <div class="wide"><dt>Cotar</dt><dd id="pSvc">Passagem aérea</dd></div>
-     </dl>
-     <div class="pass-tear"></div>
-     <div class="pass-bottom"><svg class="bars" id="pBars" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"></svg><small>Cotação grátis, resposta no WhatsApp</small></div>
-    </div>
-   </div>
-
-   <form id="quote" class="wiz" novalidate>
-    <div class="steps-nav" role="list">
-     <button type="button" role="listitem" data-go="1" aria-current="step">1. Serviços</button>
-     <button type="button" role="listitem" data-go="2">2. Rota e datas</button>
-     <button type="button" role="listitem" data-go="3">3. Pessoas</button>
-    </div>
-
-    <div class="step-panel" data-step="1">
-     <h3>O que você quer cotar?</h3>
-     <div class="svc-main" role="group" aria-label="Mais pedidos">
-      <label class="chip big"><input type="checkbox" name="svc" value="Passagem aérea" checked><span><svg aria-hidden="true"><use href="#i-plane"/></svg><b>Voo</b><small>Passagem aérea</small></span></label>
-      <label class="chip big"><input type="checkbox" name="svc" value="Hospedagem"><span><svg aria-hidden="true"><use href="#i-bed"/></svg><b>Hotel</b><small>Hotéis e resorts</small></span></label>
-      <label class="chip big"><input type="checkbox" name="svc" value="Pacote completo"><span><svg aria-hidden="true"><use href="#i-sun"/></svg><b>Voo + hotel</b><small>Pacote completo</small></span></label>
-     </div>
-     <p class="lbl svc-more-lbl">Outros tipos de cotação</p>
-     <div class="chips" role="group" aria-label="Outros tipos de cotação">
-      <label class="chip"><input type="checkbox" name="svc" value="Cruzeiro"><span><svg aria-hidden="true"><use href="#i-ship"/></svg>Cruzeiro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Seguro viagem"><span><svg aria-hidden="true"><use href="#i-shield"/></svg>Seguro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Aluguel de carro"><span><svg aria-hidden="true"><use href="#i-car"/></svg>Carro</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Transfer"><span><svg aria-hidden="true"><use href="#i-taxi"/></svg>Transfer</span></label>
-      <label class="chip"><input type="checkbox" name="svc" value="Passeios e ingressos"><span><svg aria-hidden="true"><use href="#i-ticket"/></svg>Passeios</span></label>
-     </div>
-    </div>
-
-    <div class="step-panel" data-step="2" hidden>
-     <h3>Pra onde e quando?</h3>
-     <div class="row" id="flightOpts">
-      <fieldset><legend>Tipo de viagem</legend>
-       <div class="seg"><label><input type="radio" name="tipo" value="Ida e volta" checked><span>Ida e volta</span></label><label><input type="radio" name="tipo" value="Somente ida"><span>Somente ida</span></label></div>
-      </fieldset>
-      <fieldset><legend>Classe</legend>
-       <div class="seg"><label><input type="radio" name="classe" value="Econômica" checked><span>Econômica</span></label><label><input type="radio" name="classe" value="Executiva"><span>Executiva</span></label></div>
-      </fieldset>
-     </div>
-     <div class="fields">
-      <div class="route">
-       <label class="field" id="origemBox">De onde você sai?<input id="origem" maxlength="100" placeholder="Ex.: Salvador" type="text" list="cidades" autocomplete="off"></label>
-       <button class="swap" type="button" id="swap" aria-label="Inverter origem e destino" title="Inverter origem e destino"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg></button>
-       <label class="field">Para onde vai?<input id="destino" maxlength="100" placeholder="Ex.: Lisboa" type="text" list="cidades" autocomplete="off"></label>
-      </div>
-      <div class="dates" id="datesBox">
-       <label class="field"><span id="idaL">Data de ida</span><input type="date" id="ida"></label>
-       <label class="field" id="voltaBox"><span id="voltaL">Data de volta</span><input type="date" id="volta"></label>
-      </div>
-      <label class="check full"><input id="flex" type="checkbox">Ainda não defini as datas / tenho flexibilidade</label>
-     </div>
-    </div>
-
-    <div class="step-panel" data-step="3" hidden>
-     <h3>Quem vai viajar?</h3>
-     <div class="fields">
-      <fieldset class="pax">
-       <legend class="full">Passageiros</legend>
-       <div class="counter"><div><strong>Adultos</strong><small>12 anos ou mais</small></div><div class="stepper" data-key="adultos" data-min="1"><button type="button" data-d="-1" aria-label="Remover adulto">−</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Adicionar adulto">+</button></div></div>
-       <div class="counter"><div><strong>Crianças</strong><small>2 a 11 anos</small></div><div class="stepper" data-key="criancas" data-min="0"><button type="button" data-d="-1" aria-label="Remover criança">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar criança">+</button></div></div>
-       <div class="counter"><div><strong>Bebês</strong><small>Até 2 anos</small></div><div class="stepper" data-key="bebes" data-min="0"><button type="button" data-d="-1" aria-label="Remover bebê">−</button><output aria-live="polite">0</output><button type="button" data-d="1" aria-label="Adicionar bebê">+</button></div></div>
-      </fieldset>
-      <label class="field">Seu nome <span class="opt">(opcional)</span><input id="nome" maxlength="60" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></label>
-      <label class="field">Orçamento aproximado <span class="opt">(opcional)</span>
-       <select id="orcamento"><option value="">Prefiro não informar</option><option>Até R$ 1.000 por pessoa</option><option>R$ 1.000 a R$ 3.000 por pessoa</option><option>R$ 3.000 a R$ 6.000 por pessoa</option><option>R$ 6.000 a R$ 10.000 por pessoa</option><option>Acima de R$ 10.000 por pessoa</option></select>
-      </label>
-      <label class="field full">Observações <span class="opt">(opcional)</span><textarea id="obs" maxlength="500" placeholder="Ex.: voo direto, hotel perto da praia, lua de mel, usar milhas…"></textarea></label>
-     </div>
-     <details class="preview"><summary>Ver a mensagem que vai ser enviada</summary><div class="bubble" id="bubble" aria-live="polite"></div></details>
-    </div>
-
-    <p class="error" id="erro" role="alert"></p>
-    <div class="wiz-foot">
-     <button type="button" class="back" id="back" hidden>Voltar</button>
-     <button type="button" class="btn dark" id="next">Continuar</button>
-     <button type="submit" class="btn" id="send" hidden><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar no WhatsApp</button>
-    </div>
-    <p class="note"><span>Nada fica salvo no site. O Caio responde na mesma conversa.</span><button type="button" class="linkbtn" id="limpar">Limpar</button></p>
-    <noscript><p>Pra pedir sua cotação, <a href="https://wa.me/5571999482079">fale com o Caio no WhatsApp</a>.</p></noscript>
-   </form>
-  </div>
-  <datalist id="cidades"></datalist>
- </div>
-</section>
+<datalist id="cidades"></datalist>
 
 <section class="section" id="como-funciona" aria-labelledby="howTitle">
  <div class="wrap">
@@ -669,8 +463,8 @@ footer small{color:#93b2b4}
   </div>
   <div class="route-line" id="routeLine">
    <span class="route-plane" aria-hidden="true"><svg><use href="#i-planef"/></svg></span>
-   <div class="stop"><b>Passo 1</b><h3>Você conta o plano</h3><p>Destino, datas, quem vai e o que é importante. Leva dois minutos.</p></div>
-   <div class="stop"><b>Passo 2</b><h3>A gente busca as opções</h3><p>Tarifas, horários, conexões e hotéis comparados em vários fornecedores, tudo explicado.</p></div>
+   <div class="stop"><b>Passo 1</b><h3>Pesquise e compre</h3><p>Voos, hotéis, pacotes, carro e seguro no buscador do site, com compra online. Se preferir, o Caio pesquisa pra você.</p></div>
+   <div class="stop"><b>Passo 2</b><h3>A gente acompanha tudo</h3><p>Lembrete e ajuda no check-in, aviso de mudança de voo ou portão e qualquer ajuste antes de embarcar.</p></div>
    <div class="stop"><b>Passo 3</b><h3>Você viaja com suporte</h3><p>Emissão, check-in, remarcação e imprevistos resolvidos na mesma conversa, até a volta.</p></div>
   </div>
  </div>
@@ -741,10 +535,13 @@ footer small{color:#93b2b4}
     <div><dt>Bom pra</dt><dd id="dlgFor"></dd></div>
     <div><dt>Documentos</dt><dd id="dlgDoc"></dd></div>
    </dl>
-   <p class="dlg-note">Regras de entrada mudam. A gente confere tudo de novo na sua cotação.</p>
+   <p class="dlg-note">Regras de entrada mudam. Confira antes de viajar ou pergunte ao Caio.</p>
    <div class="dlg-nav">
-    <button class="btn" type="button" id="dlgQuote">Cotar esta viagem</button>
-    <button class="btn ghost" type="button" id="dlgNext" style="color:var(--deep)">Próximo destino</button>
+    <button class="btn" type="button" id="dlgQuote">Pesquisar voos</button>
+    <a class="btn ghost" id="dlgWa" href="https://wa.me/5571999482079" target="_blank" rel="noopener" style="color:var(--deep)"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+   </div>
+   <button class="linkbtn" type="button" id="dlgNext" style="align-self:flex-start">Ver próximo destino</button>
+   <div hidden>
    </div>
   </div>
  </div>
@@ -773,9 +570,9 @@ footer small{color:#93b2b4}
   </div>
   <div class="faq-list">
    <details><summary>Vocês emitem passagem com milhas?</summary><p>Sim. Se você tem milhas, ou quer saber se vale mais pagar em dinheiro ou em pontos, a gente compara e mostra as duas opções.</p></details>
-   <details><summary>Posso cotar só hotel, só carro ou só seguro?</summary><p>Pode. Marque só o que precisa no primeiro passo da cotação. Cada serviço pode ser cotado sozinho ou junto com os outros.</p></details>
+   <details><summary>Dá pra comprar direto pelo site?</summary><p>Sim. No buscador do topo você pesquisa voos, hotéis, pacotes, carro e seguro e finaliza a compra online. Cruzeiro, transfer e passeios a gente resolve pelo WhatsApp.</p></details>
    <details><summary>E se eu precisar remarcar ou tiver um problema na viagem?</summary><p>Chama na mesma conversa. Remarcação, cancelamento e imprevistos são resolvidos com a gente, do começo ao fim.</p></details>
-   <details><summary>Meus dados ficam salvos no site?</summary><p>Não. O rascunho da cotação fica só no seu navegador, e a mensagem só é enviada quando você confirma no WhatsApp.</p></details>
+   <details><summary>Como recebo a confirmação da compra?</summary><p>A compra é feita na plataforma de reservas parceira da Raio, e a confirmação chega no seu e-mail. Depois disso, o Caio acompanha sua viagem até a volta.</p></details>
   </div>
  </div>
 </section>
@@ -791,7 +588,7 @@ footer small{color:#93b2b4}
  <div class="rail rv-rail" id="rvRail" aria-label="Avaliações de clientes"><div class="rail-track" id="rvTrack"><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>A Raio Viagens me ajudou muito na minha viagem para a Europa. Além de resolver várias compras de passagem no melhor preço e com rapidez, também <mark>me salvou quando perdi um voo Internacional</mark>, resolvendo tudo por telefone no Brasil. Indico!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">V<img src="https://lh3.googleusercontent.com/a-/ALV-UjUG_n6waN3aJlopSO3e2hJhthjtsjkaUL9iRlGN3cNyRYDfZm6u=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Vivian P.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Tive a melhor experiência de compra e pós compras com eles! […] eles fizeram questão de fazer meu checkin e me informar tudo automaticamente. Inclusive a mudança do gate […]. Indico para todos meus amigos, <mark>já fiz 7 viagens com eles</mark>. Gratidão!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">L<img src="https://lh3.googleusercontent.com/a-/ALV-UjVav-CrhtWGtxkmeubNezWoEO7CUCeOymLBy_xauGJfXMrAlPPy=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Luan M.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Tive uma experiência excelente na viagem a Foz do Iguaçu […]. Fui com minha família […] e todos ficamos muito satisfeitos com a organização e o cuidado da equipe. […] <mark>Destaco especialmente o suporte do Caio</mark>, que esteve sempre disponível para esclarecer dúvidas e oferecer orientações durante toda a viagem.</blockquote><div class="rv-by"><span class="av" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a-/ALV-UjXVl8yee9GQNkAoSEJ4qaveWIVQGJOoTmXhnieN-q70fDsKwwT4=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Jairo B.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Empresa sensacional! Tive uma ótima experiência, <mark>economizei bastante em comparação aos orçamentos de empresas tradicionais</mark> e valeu muito a pena. Recomendo demais!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">M<img src="https://lh3.googleusercontent.com/a-/ALV-UjUECBJozMLmueUUtAKAW9FVmWpS0qoHjjtVCjjduRxj2zSEN4cz=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Mateus U.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Empresa de confiança, oferece o melhor custo-benefício sempre. Indico de olhos fechados. Diferentemente das empresas que também vendem passagens aéreas baratas, <mark>eles resolvem qualquer questão ou alteração que aconteça no vôo com agilidade e sem estresse!</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjUyV3CHteZurO8f1Bj0FqCbt7Mlgoww53gDRqGTO6Q4oyRYzEY3=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Candy M.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>A melhor agência para viajar, atendimento, cordialidade, e sempre solicito para você! <mark>Já contratei o serviço mais de 3 vezes e indico para todos os meus amigos!</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">T<img src="https://lh3.googleusercontent.com/a-/ALV-UjVO68StikI42DZzilF5SitxfqJXNdqkY1Zv3W1AdB_IRFgBSVeJ=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Thiago S.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Atendimento excelente do início ao fim! Fui muito bem acolhida, tudo foi explicado com clareza e a acomodação foi perfeita, <mark>exatamente como combinado</mark>. Com certeza voltarei a contratar. Super recomendo a Raio Viagens!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjWxNUBe_c_z1GCH2eq0Kq5Doj8mzeNuu7MY6UNjf4onHAsbVcY=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Carol S.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Recomendo, fiz uma viajem para F. de Noronha com um ótimos custo benefício, sem falar no atendimento sem igual, sempre me mantendo informado sobre o status da viajem e oferecendo todo suporte necessário. <mark>Virei cliente fiel.</mark></blockquote><div class="rv-by"><span class="av" aria-hidden="true">J<img src="https://lh3.googleusercontent.com/a-/ALV-UjX3wDbQG9bfC3yFvt843dHFuv5kzFTiTUhHizd2QR4xp2h9Aec=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Johnny B.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote><mark>A praticidade, educação e rapidez do serviço me surpreenderam!</mark> A credibilidade de entregar tudo o que foi pedido em dia, para mim, é essencial ao contratar um serviço pela internet. Recomendo muito!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">P<img src="https://lh3.googleusercontent.com/a-/ALV-UjW7Q6QOCXfgkngSpHeXFsjHGRRs8LqoQlXCzVRiXxLKqmi1XJ0O=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Pedro O.</strong><span>Avaliação no Google</span></div></div></article><article class="rv"><span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><blockquote>Atendimento excelente, humanizado e atencioso do início ao fim. <mark>Superou todas as minhas expectativas.</mark> Recomendo muito a Raio Viagens! Pode confiar!</blockquote><div class="rv-by"><span class="av" aria-hidden="true">C<img src="https://lh3.googleusercontent.com/a-/ALV-UjVmXxfuwqTCxOdhXE7_2lpa6X16PGecNQ9nrLyBywR6x-YwLQKD3A=s96-c" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><strong>Ceuta</strong><span>Avaliação no Google</span></div></div></article></div></div>
  <div class="wrap">
   <div class="rv-cta">
-   <a class="btn" href="#cotacao">Quero viajar com a Raio</a>
+   <a class="btn" href="#buscar">Quero viajar com a Raio</a>
    <a class="btn ghost" href="https://maps.google.com/?cid=9132074993185193631" target="_blank" rel="noopener">Ver todas as avaliações no Google</a>
    <p>Cotação grátis e sem compromisso.</p>
   </div>
@@ -818,7 +615,7 @@ footer small{color:#93b2b4}
 <footer>
  <div class="wrap">
   <a href="#inicio" aria-label="Raio Viagens, início"><img src="logo.webp" alt="Raio Viagens" width="84" height="112" loading="lazy"></a>
-  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#destinos">Destinos</a><a href="#empresas">Para empresas</a><a href="#cotacao">Cotação</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#destinos">Destinos</a><a href="#empresas">Para empresas</a><a href="#buscar">Buscar viagem</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
   <small>© <span id="ano">2026</span> Raio Viagens · Salvador, Bahia</small>
  </div>
 </footer>
@@ -829,7 +626,6 @@ footer small{color:#93b2b4}
 {
 const $=id=>document.getElementById(id);
 const WA='https://wa.me/5571999482079';
-const KEY='raio-cotacao-v3';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const U=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h?'&h='+h:''}&q=70`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -837,13 +633,13 @@ $('ano').textContent=new Date().getFullYear();
 
 /* ---------- Data ---------- */
 const SERVICES=[
- {t:'Passagens aéreas',tag:'Nacional e internacional',img:'1542776488-a3bbacfcdccd',p:'Tarifa paga ou com milhas, comparando as companhias.',svc:'Passagem aérea'},
- {t:'Hotéis e resorts',tag:'Do econômico ao all inclusive',img:'1561501900-3701fa6a0864',p:'Onde ficar de acordo com o roteiro e o orçamento.',svc:'Hospedagem'},
- {t:'Pacotes',tag:'Voo, hotel e extras',img:'1558117338-7ef3d637ce2f',p:'A viagem inteira montada de uma vez, com valor fechado.',svc:'Pacote completo'},
- {t:'Cruzeiros',tag:'Brasil, Caribe e Europa',img:'1599640842225-85d111c60e6b',p:'Navio, roteiro e cabine certos, com voo até o porto.',svc:'Cruzeiro'},
- {t:'Aluguel de carro',tag:'No Brasil e no exterior',img:'1551952237-954a0e68786c',pos:'72% 50%',p:'Locadoras e proteções comparadas antes de fechar.',svc:'Aluguel de carro'},
- {t:'Seguro viagem',tag:'Exigido em vários países',img:'1539635278303-d4002c07eae3',p:'Cobertura no tamanho certo pro destino e pra viagem.',svc:'Seguro viagem'},
- {t:'Passeios e ingressos',tag:'Reserve antes de ir',img:'1530789253388-582c481c54b0',p:'Parques, museus e passeios garantidos, sem fila.',svc:'Passeios e ingressos'}
+ {t:'Passagens aéreas',tag:'Nacional e internacional',img:'1542776488-a3bbacfcdccd',p:'Tarifa paga ou com milhas, comparando as companhias.',svc:'Passagem aérea',tab:'Voos'},
+ {t:'Hotéis e resorts',tag:'Do econômico ao all inclusive',img:'1561501900-3701fa6a0864',p:'Onde ficar de acordo com o roteiro e o orçamento.',svc:'Hospedagem',tab:'Hotéis'},
+ {t:'Pacotes',tag:'Voo, hotel e extras',img:'1558117338-7ef3d637ce2f',p:'A viagem inteira montada de uma vez, com valor fechado.',svc:'Pacote completo',tab:'Pacotes'},
+ {wa:'um cruzeiro',t:'Cruzeiros',tag:'Brasil, Caribe e Europa',img:'1599640842225-85d111c60e6b',p:'Navio, roteiro e cabine certos, com voo até o porto.',svc:'Cruzeiro'},
+ {t:'Aluguel de carro',tag:'No Brasil e no exterior',img:'1551952237-954a0e68786c',pos:'72% 50%',p:'Locadoras e proteções comparadas antes de fechar.',svc:'Aluguel de carro',tab:'Carros'},
+ {t:'Seguro viagem',tag:'Exigido em vários países',img:'1539635278303-d4002c07eae3',p:'Cobertura no tamanho certo pro destino e pra viagem.',svc:'Seguro viagem',tab:'Seguros'},
+ {wa:'passeios e ingressos',t:'Passeios e ingressos',tag:'Reserve antes de ir',img:'1530789253388-582c481c54b0',p:'Parques, museus e passeios garantidos, sem fila.',svc:'Passeios e ingressos'}
 ];
 const RG='RG ou CNH';
 const MERCOSUL='RG emitido há menos de 10 anos, ou passaporte';
@@ -907,7 +703,7 @@ function paintRow(r,instant){
  row.querySelector('small').textContent=d.e.split(/[;,]/)[0];
  row.setAttribute('aria-label',`${d.n}, melhor época ${d.e}. Cotar.`);
 }
-brows.forEach((r,i)=>{paintRow(i,true);r.addEventListener('click',()=>goToForm({dest:DEST[boardIdx[i]].q}))});
+brows.forEach((r,i)=>{paintRow(i,true);r.addEventListener('click',()=>openDest(boardIdx[i]))});
 let nextRow=0;
 function cycle(){
  const used=new Set(boardIdx);let k=(Math.max(...boardIdx)+1)%DEST.length;
@@ -919,6 +715,17 @@ function tickClock(){
  try{$('clock').textContent=new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Bahia'}).format(new Date())}catch(e){}
 }
 tickClock();setInterval(tickClock,15000);
+
+/* ---------- Buscar (motor Oner) e WhatsApp ---------- */
+const waUrl=m=>WA+'?text='+encodeURIComponent(m);
+function goSearch(tab){
+ const eng=$('engine');
+ const target=eng.hidden?$('finderFallback'):eng;
+ target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+ if(tab&&!eng.hidden){const w=document.querySelector('befly-widget');const t=w&&[...w.querySelectorAll('[role=tab]')].find(x=>x.innerText.replace(/\s+/g,' ').includes(tab));t&&t.click()}
+ if(eng.hidden)setTimeout(()=>$('quickDest').focus({preventScroll:true}),600);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#buscar"]');if(!a)return;e.preventDefault();goSearch(a.dataset.tab)});
 
 /* ---------- Auto-scrolling rails (serviços e avaliações) ---------- */
 function autoRail(rail,track,pxs){
@@ -946,7 +753,7 @@ function autoRail(rail,track,pxs){
  requestAnimationFrame(step);
 }
 const railTrack=$('railTrack');
-const card=s=>`<a class="scard" href="#cotacao" data-svc="${s.svc}" draggable="false"><img loading="lazy" decoding="async"${s.pos?` style="object-position:${s.pos}"`:''} src="${U(s.img,640,800)}" alt=""><span class="tag">${s.tag}</span><h3>${s.t}</h3><p>${s.p}</p><span class="go">Cotar ${s.t.split(' ')[0].toLowerCase()==='aluguel'?'carro':s.t.split(' ')[0].toLowerCase()}</span></a>`;
+const card=s=>s.wa?`<a class=\"scard\" href=\"${waUrl('Olá, Caio! Quero cotar '+s.wa+' com a Raio Viagens.')}\" target=\"_blank\" rel=\"noopener\" draggable=\"false\"><img loading="lazy" decoding="async"${s.pos?` style="object-position:${s.pos}"`:''} src="${U(s.img,640,800)}" alt=""><span class="tag">${s.tag}</span><h3>${s.t}</h3><p>${s.p}</p><span class=\"go\">Cotar no WhatsApp</span></a>`:`<a class=\"scard\" href=\"#buscar\" data-tab=\"${s.tab}\" draggable=\"false\"><img loading="lazy" decoding="async"${s.pos?` style="object-position:${s.pos}"`:''} src="${U(s.img,640,800)}" alt=""><span class="tag">${s.tag}</span><h3>${s.t}</h3><p>${s.p}</p><span class=\"go\">Pesquisar agora</span></a>`;
 railTrack.innerHTML=SERVICES.map(card).join('');
 autoRail($('rail'),railTrack,()=>innerWidth<600?28:36);
 autoRail($('rvRail'),$('rvTrack'),()=>innerWidth<600?22:28);
@@ -985,22 +792,23 @@ function applyFilter(){
 applyFilter();
 
 const dlg=$('dlg');let cur=0;
+function openDest(i){fillDlg(i);if(typeof dlg.showModal==='function')dlg.showModal();else window.open(waUrl(`Olá, Caio! Quero viajar para ${DEST[i].n}.`),'_blank')}
 function fillDlg(i){
  cur=i;const d=DEST[i];
  $('dlgImg').src=U(d.img,1000,1100);$('dlgImg').alt=d.n;
  $('dlgTitle').textContent=d.n;$('dlgPlace').textContent=d.p;$('dlgDesc').textContent=d.d;
+ $('dlgWa').href=waUrl(`Olá, Caio! Quero viajar para ${d.n}. Pode me ajudar?`);
  $('dlgWhen').textContent=d.e;$('dlgFor').textContent=d.f;$('dlgDoc').textContent=d.doc;
  
 }
 grid.addEventListener('click',e=>{
  const c=e.target.closest('.dcard');if(!c)return;
- fillDlg(+c.dataset.i);
- if(typeof dlg.showModal==='function')dlg.showModal();else goToForm({dest:DEST[cur].q});
+ openDest(+c.dataset.i);
 });
 $('dlgClose').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 $('dlgNext').addEventListener('click',()=>{const list=visible.length?visible:DEST.map((_,i)=>i);const k=list.indexOf(cur);fillDlg(list[(k+1)%list.length])});
-$('dlgQuote').addEventListener('click',()=>{dlg.close();goToForm({dest:DEST[cur].q})});
+$('dlgQuote').addEventListener('click',()=>{dlg.close();goSearch('Voos')});
 $('cidades').innerHTML=['Salvador (SSA)','São Paulo (GRU/CGH)','Brasília (BSB)','Belo Horizonte (CNF)','Recife (REC)','Fortaleza (FOR)','Porto Seguro (BPS)','Maceió (MCZ)','Natal (NAT)','Florianópolis (FLN)','Porto Alegre (POA)','Madri (MAD)','Miami (MIA)',...DEST.map(d=>d.q)].map(v=>`<option value="${esc(v)}">`).join('');
 
 /* ---------- Scroll effects ---------- */
@@ -1025,185 +833,14 @@ addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame((
 addEventListener('resize',()=>{vh=innerHeight;vw=innerWidth;frame()});
 frame();
 
-/* ---------- Quote wizard ---------- */
-const form=$('quote'),pax={adultos:1,criancas:0,bebes:0};
-let step=1;
-const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-const dateBR=iso=>iso?iso.split('-').reverse().join('/'):'';
-const shortBR=iso=>{if(!iso)return'—';const [y,m,d]=iso.split('-');return `${d}/${m}/${y.slice(2)}`};
-const tidy=v=>v.trim().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-const svcs=()=>[...form.querySelectorAll('[name=svc]:checked')].map(i=>i.value);
-const needsFlight=()=>svcs().some(s=>s==='Passagem aérea'||s==='Pacote completo');
-const needsOrigin=()=>needsFlight()||svcs().includes('Cruzeiro');
-const isRound=()=>!needsFlight()||form.elements.tipo.value==='Ida e volta';
-function dateLabels(){
- const l=svcs();
- if(l.length&&l.every(s=>s==='Hospedagem'))return['Check-in','Check-out'];
- if(l.length&&l.every(s=>s==='Aluguel de carro'))return['Retirada','Devolução'];
- return['Ida','Volta'];
-}
-const code=v=>{const m=v.match(/\(([A-Z]{3})/);if(m)return m[1];const t=tidy(v).replace(/[^a-z]/g,'');return t?t.slice(0,3).toUpperCase():''};
-const cityName=v=>v.replace(/\s*\(.*\)\s*$/,'').trim();
-function showError(m){$('erro').textContent=m}
-
-document.querySelectorAll('.stepper').forEach(s=>s.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- const k=s.dataset.key,d=+b.dataset.d,total=pax.adultos+pax.criancas+pax.bebes;
- if(d>0&&total>=9){showError('Pra grupos com mais de 9 pessoas, conte os detalhes nas observações.');return}
- pax[k]=Math.max(+s.dataset.min,pax[k]+d);
- if(pax.bebes>pax.adultos)pax.bebes=pax.adultos;
- update();
-}));
-function paxText(){
- const p=[`${pax.adultos} adulto${pax.adultos>1?'s':''}`];
- if(pax.criancas)p.push(`${pax.criancas} criança${pax.criancas>1?'s':''}`);
- if(pax.bebes)p.push(`${pax.bebes} bebê${pax.bebes>1?'s':''}`);
- return p.join(', ');
-}
-function renderPax(){
- document.querySelectorAll('.stepper').forEach(s=>{
-  const k=s.dataset.key,total=pax.adultos+pax.criancas+pax.bebes;
-  s.querySelector('output').textContent=pax[k];
-  s.querySelector('[data-d="-1"]').disabled=pax[k]<=+s.dataset.min;
-  s.querySelector('[data-d="1"]').disabled=total>=9||(k==='bebes'&&pax.bebes>=pax.adultos);
- });
-}
-function sync(){
- const flight=needsFlight(),origin=needsOrigin(),round=isRound();
- $('flightOpts').hidden=!flight;
- $('origemBox').hidden=!origin;$('swap').hidden=!origin;
- document.querySelector('.route').style.gridTemplateColumns=origin?'':'1fr';
- const fixed=!$('flex').checked;
- $('datesBox').hidden=!fixed;$('voltaBox').hidden=!round;
- $('datesBox').style.gridTemplateColumns=round?'':'1fr';
- const [l1,l2]=dateLabels();
- $('idaL').textContent=l1==='Ida'?'Data de ida':l1;$('voltaL').textContent=l2==='Volta'?'Data de volta':l2;
- const today=localDate(new Date());$('ida').min=today;
- $('volta').min=$('ida').value>today?$('ida').value:today;
- if($('volta').value&&$('volta').value<$('volta').min)$('volta').value='';
-}
-function renderPass(){
- const o=$('origem').value.trim(),d=$('destino').value.trim(),origin=needsOrigin();
- const oc=origin?(code(o)||'SSA'):'—',dc=code(d)||'???';
- $('pFromC').textContent=oc;$('pFromC').classList.toggle('blank',!o);
- $('pFrom').textContent=origin?(o?cityName(o):'Salvador'):'Só no destino';
- $('pToC').textContent=dc;$('pToC').classList.toggle('blank',!d);
- $('pTo').textContent=d?cityName(d):'Seu destino';
- $('pName').textContent=$('nome').value.trim()||'Você';
- const [l1,l2]=dateLabels(),flex=$('flex').checked;
- $('pIdaL').textContent=l1;$('pVoltaL').textContent=l2;
- $('pIda').textContent=flex?'A definir':shortBR($('ida').value);
- $('pVolta').textContent=flex?'A definir':(isRound()?shortBR($('volta').value):'Só ida');
- $('pPax').textContent=paxText();
- $('pClass').textContent=needsFlight()?form.elements.classe.value:'—';
- $('pBudget').textContent=($('orcamento').value||'—').replace(' por pessoa','');
- $('pSvc').textContent=svcs().join(', ')||'Escolha um serviço';
- const seed=(oc+dc).split('').reduce((a,c)=>a*31+c.charCodeAt(0),7);
- let x=0,bars='',r=seed;
- while(x<240){r=(r*1103515245+12345)&0x7fffffff;const w=1+(r%4);if(r%3)bars+=`<rect x="${x}" y="0" width="${w}" height="44"/>`;x+=w+1+(r>>8)%2}
- $('pBars').innerHTML=`<g fill="#0b2a31">${bars}</g>`;
-}
-function buildMessage(){
- const nome=$('nome').value.trim(),list=svcs(),flight=needsFlight();
- const L=[nome?`Olá, Caio! Aqui é ${nome}. Quero fazer uma cotação com a Raio Viagens.`:'Olá, Caio! Quero fazer uma cotação com a Raio Viagens.',''];
- L.push('Quero cotar: '+(list.join(', ')||'—'));
- if(flight)L.push(`${form.elements.tipo.value} · Classe ${form.elements.classe.value}`);
- if(needsOrigin())L.push('Saindo de: '+($('origem').value.trim()||'—'));
- L.push('Destino: '+($('destino').value.trim()||'—'));
- if($('flex').checked)L.push('Datas: a definir / flexíveis');
- else{const [l1,l2]=dateLabels();L.push(l1+': '+(dateBR($('ida').value)||'—'));if(isRound())L.push(l2+': '+(dateBR($('volta').value)||'—'))}
- L.push('Pessoas: '+paxText());
- if($('orcamento').value)L.push('Orçamento: '+$('orcamento').value);
- const obs=$('obs').value.trim();if(obs)L.push('','Observações: '+obs);
- return L.join('\n');
-}
-const textIds=['origem','destino','ida','volta','nome','orcamento','obs'];
-function save(){try{localStorage.setItem(KEY,JSON.stringify({...Object.fromEntries(textIds.map(i=>[i,$(i).value])),flex:$('flex').checked,tipo:form.elements.tipo.value,classe:form.elements.classe.value,svc:svcs(),pax}))}catch(e){}}
-function load(){try{
- const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d)return;
- textIds.forEach(i=>{if(typeof d[i]==='string')$(i).value=d[i]});
- $('flex').checked=!!d.flex;
- form.querySelectorAll('[name=tipo]').forEach(i=>i.checked=d.tipo?i.value===d.tipo:i.defaultChecked);
- form.querySelectorAll('[name=classe]').forEach(i=>i.checked=d.classe?i.value===d.classe:i.defaultChecked);
- if(Array.isArray(d.svc)&&d.svc.length)form.querySelectorAll('[name=svc]').forEach(i=>i.checked=d.svc.includes(i.value));
- if(d.pax)Object.assign(pax,{adultos:Math.min(9,Math.max(1,+d.pax.adultos||1)),criancas:Math.max(0,+d.pax.criancas||0),bebes:Math.max(0,+d.pax.bebes||0)});
-}catch(e){}}
-function update(){sync();renderPax();renderPass();$('bubble').textContent=buildMessage();save()}
-form.addEventListener('input',()=>{showError('');update()});
-form.addEventListener('change',update);
-
-function validate(s){
- if(s>=1&&!svcs().length){showError('Escolha pelo menos um serviço pra cotar.');return 1}
- if(s>=2){
-  const o=$('origem').value.trim(),d=$('destino').value.trim();
-  if(needsOrigin()&&!o){showError('Conte de onde você sai.');return[2,'origem']}
-  if(!d){showError('Conte pra onde você vai.');return[2,'destino']}
-  if(needsOrigin()&&tidy(o)===tidy(d)){showError('A origem e o destino precisam ser diferentes.');return[2,'destino']}
-  if(!$('flex').checked){
-   if(!$('ida').value){showError('Escolha a data ou marque que ainda não definiu.');return[2,'ida']}
-   if($('ida').value<$('ida').min){showError('A data não pode estar no passado.');return[2,'ida']}
-   if(isRound()){
-    if(!$('volta').value){showError('Escolha a data de volta.');return[2,'volta']}
-    if($('volta').value<$('ida').value){showError('A volta precisa ser depois da ida.');return[2,'volta']}
-   }
-  }
- }
- return 0;
-}
-function goStep(n,focus){
- step=n;
- form.querySelectorAll('.step-panel').forEach(p=>{const on=+p.dataset.step===n;p.hidden=!on;if(on&&!reduce){p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in')}});
- form.querySelectorAll('.steps-nav button').forEach(b=>{const g=+b.dataset.go;b.toggleAttribute('aria-current',g===n);if(g===n)b.setAttribute('aria-current','step');b.classList.toggle('done',g<n)});
- $('back').hidden=n===1;$('next').hidden=n===3;$('send').hidden=n!==3;
- if(focus){const el=$(focus)||form.querySelector(`[data-step="${n}"] input:not([type=hidden])`);el&&el.focus({preventScroll:true})}
-}
-$('next').addEventListener('click',()=>{
- const v=validate(step);
- if(v){if(Array.isArray(v)){goStep(v[0],v[1])}return}
- showError('');goStep(step+1);
- const first=step===2?(needsOrigin()&&!$('origem').value.trim()?'origem':'destino'):'nome';
- $(first).focus({preventScroll:true});
-});
-$('back').addEventListener('click',()=>{showError('');goStep(step-1)});
-form.querySelector('.steps-nav').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- const g=+b.dataset.go;
- if(g>step){const v=validate(g-1);if(v){if(Array.isArray(v))goStep(v[0],v[1]);return}}
- showError('');goStep(g);
-});
-$('swap').addEventListener('click',()=>{const o=$('origem').value;$('origem').value=$('destino').value;$('destino').value=o;$('swap').classList.toggle('spin');update()});
-$('limpar').addEventListener('click',()=>{form.reset();Object.assign(pax,{adultos:1,criancas:0,bebes:0});try{localStorage.removeItem(KEY)}catch(e){}showError('');update();goStep(1)});
-
-function goToForm({dest,svc,only}={}){
- if(svc)form.querySelectorAll('[name=svc]').forEach(i=>{if(i.value===svc)i.checked=true;else if(only)i.checked=false});
- if(dest)$('destino').value=dest;
- showError('');update();
- goStep(dest||svc?2:1);
- $('cotacao').scrollIntoView({behavior:reduce?'auto':'smooth'});
- setTimeout(()=>{
-  const next=needsOrigin()&&!$('origem').value.trim()?'origem':!$('destino').value.trim()?'destino':!$('flex').checked&&!$('ida').value?'ida':'destino';
-  $(next).focus({preventScroll:true});
- },700);
-}
-
 /* Motor Oner: se não renderizar em 8s, mostra a busca de reserva */
 const engineCheck=()=>{const w=document.querySelector('befly-widget');const ok=w&&w.children.length&&w.getBoundingClientRect().height>120&&!/n[ãa]o autorizado/i.test(w.innerText);$('engine').hidden=!ok;$('finderFallback').hidden=!!ok;return ok};
 setTimeout(engineCheck,3500);setTimeout(engineCheck,9000);
 let finderSvc='Passagem aérea';
 const tabs=[...document.querySelectorAll('.finder-tabs button')];
 tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));finderSvc=t.dataset.svc;$('quickDest').placeholder=t.dataset.ph;$('quickDest').focus()}));
-$('quick').addEventListener('submit',e=>{e.preventDefault();goToForm({dest:$('quickDest').value.trim(),svc:finderSvc,only:true})});
-document.querySelectorAll('a[data-svc]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();goToForm({svc:b.dataset.svc,only:true})}));
+$('quick').addEventListener('submit',e=>{e.preventDefault();const d=$('quickDest').value.trim();window.open(waUrl(`Olá, Caio! Quero cotar ${finderSvc.toLowerCase()}${d?' para '+d:''}.`),'_blank','noopener')});
 
-form.addEventListener('submit',e=>{
- e.preventDefault();sync();
- const v=validate(2);
- if(v){if(Array.isArray(v))goStep(v[0],v[1]);else goStep(1);return}
- save();
- const a=document.createElement('a');a.href=WA+'?text='+encodeURIComponent(buildMessage());a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-});
-
-load();update();goStep(1);
 }
 </script>
 <script defer src="https://static.onertravel.com/widget/search/production/widget-befly.js"></script>
